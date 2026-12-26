@@ -13,13 +13,26 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Set up Python 3.11
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
 
+      - name: Determine safe Firebase deployment scope
+        id: scope
+        env:
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
+        run: |
+          scope="$(python scripts/deploy_scope.py --before "$BEFORE" --after "$AFTER")"
+          echo "targets=$scope" >> "$GITHUB_OUTPUT"
+          echo "Firebase targets: $scope"
+
       - name: Create Python venv for Firebase Functions
+        if: steps.scope.outputs.targets != 'hosting'
         run: |
           python3.11 -m venv functions/venv
           functions/venv/bin/pip install --upgrade pip
@@ -36,4 +49,10 @@ jobs:
       - name: Deploy to Firebase
         env:
           FIREBASE_TOKEN: ${{ secrets.FIREBASE_TOKEN }}
-        run: firebase deploy --only functions,hosting,firestore
+          DEPLOY_TARGETS: ${{ steps.scope.outputs.targets }}
+        run: |
+          case "$DEPLOY_TARGETS" in
+            hosting|functions,hosting,firestore) ;;
+            *) DEPLOY_TARGETS=functions,hosting,firestore ;;
+          esac
+          firebase deploy --only "$DEPLOY_TARGETS"
