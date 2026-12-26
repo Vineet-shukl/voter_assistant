@@ -89,6 +89,12 @@ Whether you're a first-time voter at 18 or someone who just moved cities and nee
 
 ---
 
+## Privacy and safe use
+
+VoteWise is a general election-information assistant, not a private chat or an official Election Commission service. Users should not enter Aadhaar, EPIC/voter IDs, OTPs, contact information, political preferences or other personal details. The browser can reuse cached replies; messages may otherwise be sent to Firebase and, when needed, Gemini. The existing backend can log questions and session identifiers in Firestore analytics, and can cache questions and replies. A cache reuse window does not guarantee deletion. The [public privacy notice](https://voterwise-c0186.web.app/privacy.html) describes these existing practices and links to official ECI services.
+
+---
+
 ## 🚀 CI/CD
 
 Every push to `main` automatically deploys via **GitHub Actions**:

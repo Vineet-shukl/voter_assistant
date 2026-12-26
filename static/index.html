@@ -2,7 +2,7 @@
 <html lang="en" data-theme="dark">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>VoteWise India — Election Assistant</title>
     <meta name="description" content="VoteWise India helps citizens understand Indian elections, voter registration, EPIC card, ECI guidelines, and state election schedules.">
     <meta name="robots" content="index, follow">
@@ -209,12 +209,18 @@
                 <div id="followups-container" role="group" aria-label="Suggested follow-up questions"></div>
             </div>
 
+            <aside class="privacy-hint" id="chat-privacy" aria-label="Privacy and safe use">
+                <p><strong>Privacy:</strong> Questions may be sent to Firebase/AI and logged. Never share Aadhaar, voter ID, OTP, contact or political preference details. <a href="/privacy.html">How data is used</a>.</p>
+                <p lang="hi"><strong>गोपनीयता:</strong> सवाल सर्वर पर भेजे और दर्ज किए जा सकते हैं। आधार, मतदाता पहचान, OTP, संपर्क या राजनीतिक पसंद की निजी जानकारी न दें। <a href="/privacy.html#hindi">जानकारी</a>।</p>
+            </aside>
+
             <form id="chat-form" class="input-bar" role="search" aria-label="Ask VoteWise India">
                 <label for="user-input" class="sr-only">Your question</label>
                 <input type="text" id="user-input"
                     placeholder="Ask about voter registration, EPIC card, election dates…"
                     autocomplete="off"
                     aria-label="Type your question about Indian elections"
+                    aria-describedby="chat-privacy"
                     aria-required="true"
                     maxlength="500"
                     data-i18n-ph="inputPlaceholder">

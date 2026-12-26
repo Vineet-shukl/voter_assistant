@@ -586,3 +586,23 @@ select:focus, input:focus {
 @media (prefers-reduced-motion: reduce) {
     *, .bg-blob { animation: none !important; transition: none !important; }
 }
+
+/* Keep the privacy warning next to the input, including when JS is unavailable. */
+.privacy-hint {
+    flex-shrink: 0;
+    margin: 0 1rem 0.15rem;
+    padding: 0.5rem 0.7rem;
+    border: 1px solid var(--glass-border);
+    border-left: 3px solid #ffb75c;
+    border-radius: var(--radius-sm);
+    background: var(--glass);
+    color: var(--text);
+    font-size: 0.78rem;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+.privacy-hint p + p { margin-top: 0.25rem; }
+.privacy-hint a { color: var(--text); text-decoration: underline; font-weight: 700; text-underline-offset: 0.15em; }
+@media (max-width: 480px) {
+    .privacy-hint { margin-inline: 0.75rem; padding: 0.5rem; }
+}
