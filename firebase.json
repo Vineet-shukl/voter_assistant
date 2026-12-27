@@ -1,5 +1,6 @@
 {
   "hosting": {
+    "site": "voterwise-c0186",
     "public": "static",
     "ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
     "headers": [
